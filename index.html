@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ระบบลงทะเบียนเรียน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="datetime"></div>
+
+  <div class="container">
+    <h1>📚 ระบบลงทะเบียนเรียน</h1>
+
+    <!-- ฟอร์มข้อมูลนักศึกษา -->
+    <form id="studentForm">
+      <label>ชื่อ-สกุล:</label>
+      <input type="text" id="fullname" required>
+
+      <label>รหัสนักศึกษา:</label>
+      <input type="text" id="studentId" required>
+
+      <label>ระดับ:</label>
+      <select id="level" required>
+        <option value="ตรี">ตรี</option>
+        <option value="โท">โท</option>
+        <option value="เอก">เอก</option>
+      </select>
+
+      <label>ชั้นปี:</label>
+      <select id="year" required>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+
+      <label>คณะ:</label>
+      <select id="faculty" required>
+        <option value="มนุษยศาสตร์และสังคมศาสตร์">มนุษยศาสตร์และสังคมศาสตร์</option>
+        <option value="วิทยาศาสตร์">วิทยาศาสตร์</option>
+        <option value="วิศวกรรมศาสตร์">วิศวกรรมศาสตร์</option>
+        <option value="พยาบาลศาสตร์">พยาบาลศาสตร์</option>
+        <option value="ศึกษาศาสตร์">ศึกษาศาสตร์</option>
+        <option value="เภสัชศาสตร์">เภสัชศาสตร์</option>
+        <option value="เทคโนโลยี">เทคโนโลยี</option>
+        <option value="การบัญชีและการจัดการ">การบัญชีและการจัดการ</option>
+        <option value="การท่องเที่ยวและการโรงแรม">การท่องเที่ยวและการโรงแรม</option>
+        <option value="สถาปัตยกรรมศาสตร์ ผังเมืองและนฤมิตศิลป์">สถาปัตยกรรมศาสตร์ ผังเมืองและนฤมิตศิลป์</option>
+        <option value="วิทยาการสารสนเทศ">วิทยาการสารสนเทศ</option>
+        <option value="การเมืองการปกครอง">การเมืองการปกครอง</option>
+        <option value="สาธารณสุขศาสตร์">สาธารณสุขศาสตร์</option>
+        <option value="แพทยศาสตร์">แพทยศาสตร์</option>
+        <option value="สิ่งแวดล้อมและทรัพยากรศาสตร์">สิ่งแวดล้อมและทรัพยากรศาสตร์</option>
+        <option value="ดุริยางคศิลป์">ดุริยางคศิลป์</option>
+        <option value="สัตวแพทยศาสตร์">สัตวแพทยศาสตร์</option>
+        <option value="นิติศาสตร์">นิติศาสตร์</option>
+        <option value="ศิลปกรรมศาสตร์และวัฒนธรรมศาสตร์">ศิลปกรรมศาสตร์และวัฒนธรรมศาสตร์</option>
+      </select>
+
+      <label>ระบบ:</label>
+      <select id="system" required>
+        <option value="ปกติ">ปกติ</option>
+        <option value="เทียบเข้า">เทียบเข้า</option>
+      </select>
+
+      <button type="submit">ลงทะเบียน</button>
+    </form>
+
+    <div id="scheduleContainer" style="display:none">
+      <h3>🗓️ คิวการลงทะเบียน</h3>
+      <div id="schedule"></div>
+
+      <hr>
+
+      <h3>➕ ลงทะเบียนวิชา</h3>
+      <input type="text" id="courseCode" maxlength="7" placeholder="กรอกรหัสวิชา 7 หลัก">
+      <button id="addCourse">เพิ่มวิชา</button>
+      <button id="resetCourseInput" style="background:#FF9800; margin-top:5px;">♻️ รีเซ็ตช่องกรอกรหัสวิชา</button>
+
+      <div id="courseList"></div>
+
+      <div id="selectedCourses">
+        <h4>📌 วิชาที่เลือก (หน่วยกิตรวม: <span id="totalCredit">0</span>)</h4>
+        <ul id="selectedList"></ul>
+      </div>
+
+      <button id="confirmCourses">ยืนยันรายวิชา</button>
+      <button id="resetCourses" style="background:#f44336; margin-top:10px;">🔄 รีเซ็ตวิชาที่เลือก</button>
+
+      <p id="registrationMsg" style="color:green; font-weight:bold;"></p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

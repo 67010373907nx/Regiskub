@@ -1,0 +1,331 @@
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background: #f7f7f7;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 100%;
+    margin-top: 40px;
+    text-align: center;
+}
+
+h1 {
+    color: #3f51b5;
+    margin-bottom: 25px;
+    font-size: 2.5em;
+    font-weight: 700;
+}
+
+form label {
+    display: block;
+    text-align: left;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #444;
+    font-weight: 500;
+    font-size: 1.05em;
+}
+
+/* 👈 แก้ไขส่วนนี้: เพิ่ม #courseCode เข้าไปในกลุ่มเดียวกัน */
+form input[type="text"],
+form select,
+#courseCode {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccddee;
+    font-size: 1em;
+    color: #333;
+    background-color: #f0f4f8;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+form input[type="text"]:focus,
+form select:focus,
+#courseCode:focus {
+    border-color: #64b5f6;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.3);
+}
+
+form button, #addCourse, #confirmCourses, #resetCourses, #resetCourseInput {
+    width: 100%;
+    padding: 12px 20px;
+    margin: 8px 0;
+    border-radius: 8px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.05em;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+form button:hover, #addCourse:hover, #confirmCourses:hover, #resetCourses:hover, #resetCourseInput:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+}
+
+form button, #addCourse, #confirmCourses {
+    background: #66bb6a;
+}
+form button:hover, #addCourse:hover, #confirmCourses:hover {
+    background: #4caf50;
+}
+
+#resetCourseInput {
+    background: #ffb74d;
+    margin-top: 5px;
+}
+#resetCourseInput:hover {
+    background: #ff9800;
+}
+
+#resetCourses {
+    background: #ef5350;
+    margin-top: 10px;
+}
+#resetCourses:hover {
+    background: #f44336;
+}
+
+#confirmCourses {
+    font-size: 1.1em;
+    padding: 12px;
+}
+
+#scheduleContainer {
+    margin-top: 25px;
+    padding: 15px;
+    background: #e3f2fd;
+    border-radius: 10px;
+    text-align: left;
+    border: 1px solid #bbdefb;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+#scheduleContainer h3 {
+    color: #424242;
+    margin-bottom: 15px;
+}
+#schedule p {
+    background: #bbdefb;
+    padding: 8px 12px;
+    margin: 5px 0;
+    border-radius: 6px;
+    font-weight: 500;
+    color: #212121;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 25px 0;
+}
+
+#datetime {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+#courseList {
+    background: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.course-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+    padding: 5px 0;
+}
+
+.course-item input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+}
+
+.course-item label {
+    flex-grow: 1;
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.course-item input:checked + label {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.status-box {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-left: 5px;
+    position: relative;
+    font-size: 0.9em;
+}
+
+.status-box.green {
+    border: 2px solid #66bb6a;
+    color: #4caf50;
+    animation: blinkGreen 1s infinite;
+}
+
+.status-box.red {
+    border: 2px solid #ef5350;
+    color: #f44336;
+    animation: blinkRed 1s infinite;
+}
+
+@keyframes blinkGreen {
+    0%,50%,100% { box-shadow: 0 0 5px 1px #81c784; }
+    25%,75% { box-shadow: 0 0 0px 0 #81c784; }
+}
+
+@keyframes blinkRed {
+    0%,50%,100% { box-shadow: 0 0 5px 1px #e57373; }
+    25%,75% { box-shadow: 0 0 0px 0 #e57373; }
+}
+
+#selectedCourses {
+    background: #fff3e0;
+    border: 1px solid #ffe0b2;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+#selectedCourses h4 {
+    color: #424242;
+    margin-bottom: 15px;
+}
+#selectedList {
+    list-style: none;
+    padding: 0;
+}
+#selectedList li {
+    background: #ffecb3;
+    padding: 8px 12px;
+    margin: 5px 0;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    color: #333;
+}
+#selectedList li button {
+    background: #e57373;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+#selectedList li button:hover {
+    background: #ef5350;
+}
+
+#registrationMsg {
+    margin-top: 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.completion-card {
+    background: linear-gradient(135deg, #e0f2f7, #c1e4ed);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    margin-top: 30px;
+    animation: fadeIn 0.8s ease-out;
+    border: 1px solid #b3dae5;
+    text-align: center;
+}
+
+.completion-title {
+    color: #2e7d32;
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.completion-text {
+    color: #555;
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+.total-credit-final {
+    color: #00796b;
+    font-size: 1.2em;
+}
+
+.final-course-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 20px auto;
+    max-width: 80%;
+}
+
+.final-course-list li {
+    background: #ffffff;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    color: #333;
+    font-size: 1em;
+    font-weight: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.exit-button {
+    background: linear-gradient(45deg, #ef5350, #d32f2f);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 30px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(239, 83, 80, 0.4);
+}
+
+.exit-button:hover {
+    background: linear-gradient(45deg, #d32f2f, #ef5350);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(239, 83, 80, 0.6);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
